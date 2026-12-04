@@ -20,6 +20,15 @@ class Changelog {
 	const DB_VERSION = 1;
 	const CRON_HOOK  = 'mindful_import_retention';
 	const MIN_DAYS   = 7;
+	const META_KEYS_TO_IGNORE = array(
+		'_edit_last',
+		'_edit_lock',
+		'_encloseme',
+		'_gcm_post_views',
+		'_pingme',
+		'gcm_post_views',
+		'post_views_count',
+	);
 
 	/**
 	 * Per-request set of "type:id" keys already recorded (debounce).
@@ -337,7 +346,7 @@ class Changelog {
 	 * @param string    $meta_key Meta key.
 	 */
 	public static function on_post_meta( $meta_id, $post_id, $meta_key ) {
-		if ( in_array( $meta_key, array( '_edit_lock', '_edit_last', '_encloseme', '_pingme' ), true ) ) {
+		if ( in_array( $meta_key, self::META_KEYS_TO_IGNORE, true ) ) {
 			return;
 		}
 		$post = get_post( $post_id );
